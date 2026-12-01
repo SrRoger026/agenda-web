@@ -74,9 +74,15 @@ $stmt->close();
     <title>AgendaWeb - Mis eventos</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        .top-nav { display: flex; align-items: center; gap: 1rem; }
+        .top-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
         .user-greeting { color: var(--text-secondary, #475569); font-size: 0.95rem; }
         .user-greeting strong { color: var(--text-primary, #0F172A); }
+        .nav__link {
+            color: #475569; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+            padding: 0.35rem 0.65rem; border-radius: 8px;
+        }
+        .nav__link:hover { background: #f1f5f9; color: #0F172A; }
+        .nav__link.is-active { background: #CCFBF1; color: #0F766E; font-weight: 600; }
         .btn-logout {
             color: #ef4444; text-decoration: none; font-weight: 500; font-size: 0.9rem;
             padding: 0.35rem 0.75rem; border-radius: 8px; border: 1px solid #fecaca;
@@ -124,6 +130,8 @@ $stmt->close();
         <header class="app-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 1rem; margin-bottom: 2rem;">
             <h1>Agenda<span>Web</span></h1>
             <div class="top-nav">
+                <a href="index.php" class="nav__link is-active" aria-current="page">Mis eventos</a>
+                <a href="explorar.php" class="nav__link">Explorar</a>
                 <span class="user-greeting">Hola, <strong><?= e($usuarioNombre) ?></strong></span>
                 <a href="registrar.php" class="btn" style="background: #0F766E; color: #fff; padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 500;">+ Nuevo evento</a>
                 <a href="logout.php" class="btn-logout">Salir</a>
